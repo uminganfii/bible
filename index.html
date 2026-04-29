@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Verse</title>
+  <style>
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f0f0f0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #333;
+      line-height: 1.6;
+      padding: 2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+
+    .bible-card {
+      width: 100%;
+      max-width: 600px;
+      padding: 2rem;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .verse-text {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      font-style: italic;
+    }
+
+    .verse-reference {
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 0.8rem;
+    }
+
+    .verse-translation {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1.2rem;
+    }
+
+
+    .button-group {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: #0077cc;
+      color: white;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid #0077cc;
+      color: #0077cc;
+    }
+
+
+    .bible-card.designed {
+      background-color: #f8f1e5;
+      border: 1px solid #8b4513;
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.15),
+        0 6px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding: 2.4rem 2.2rem;
+    }
+
+
+    .bible-card.designed::before {
+      content: "✝";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      color: #8b4513;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .bible-card.designed .verse-text {
+      color: #2c2215;
+      font-size: 1.4rem;
+    }
+
+    .bible-card.designed .verse-reference {
+      color: #8b4513;
+      font-weight: bold;
+    }
+
+    .bible-card.designed .verse-translation {
+      color: #555;
+    }
+
+
+    .bible-card.designed::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(139, 69, 19, 0.03) 1px,
+        rgba(139, 69, 19, 0.03) 2px
+      );
+      opacity: 0.2;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bibleCard" class="bible-card">
+    <p class="verse-text" id="verseText">
+      For God so loved the world, that He gave His only begotten Son, that whosoever believeth in Him should not perish, but have everlasting life.
+    </p>
+    <p class="verse-reference" id="verseReference">
+      John 3:16
+    </p>
+    <p class="verse-translation" id="verseTranslation">
+      — King James Version
+    </p>
+  </div>
+
+
+  <div class="button-group">
+    <button id="addDesignBtn" class="btn-primary">
+      Add Design
+    </button>
+    <button id="removeDesignBtn" class="btn-outline">
+      Remove Design
+    </button>
+    <button id="nextVerseBtn" class="btn-primary">
+      Next Verse
+    </button>
+  </div>
+
+  <script>
+
+    const bibleCard = document.getElementById("bibleCard");
+    const addDesignBtn = document.getElementById("addDesignBtn");
+    const removeDesignBtn = document.getElementById("removeDesignBtn");
+    const nextVerseBtn = document.getElementById("nextVerseBtn");
+
+    const verseTextEl = document.getElementById("verseText");
+    const verseReferenceEl = document.getElementById("verseReference");
+    const verseTranslationEl = document.getElementById("verseTranslation");
+
+
+    const bibleVerses = [
+      {
+        text: "For God so loved the world, that He gave His only begotten Son, that whosoever believeth in Him should not perish, but have everlasting life.",
+        reference: "John 3:16",
+        translation: "King James Version",
+      },
+      {
+        text: "I can do all things through Christ which strengtheneth me.",
+        reference: "Philippians 4:13",
+        translation: "King James Version",
+      },
+      {
+        text: "The Lord is my shepherd; I shall not want.",
+        reference: "Psalm 23:1",
+        translation: "King James Version",
+      },
+      {
+        text: "Trust in the Lord with all thine heart; and lean not unto thine own understanding.",
+        reference: "Proverbs 3:5",
+        translation: "King James Version",
+      },
+      {
+        text: "And we know that all things work together for good to them that love God, to them who are the called according to His purpose.",
+        reference: "Romans 8:28",
+        translation: "King James Version",
+      },
+    ];
+
+
+    let currentVerseIndex = 0;
+
+
+    function displayVerseAt(index) {
+      const verse = bibleVerses[index];
+      verseTextEl.textContent = verse.text;
+      verseReferenceEl.textContent = verse.reference;
+      verseTranslationEl.textContent = "— " + verse.translation;
+    }
+
+
+    addDesignBtn.addEventListener("click", () => {
+      bibleCard.classList.add("designed");
+    });
+
+
+    removeDesignBtn.addEventListener("click", () => {
+      bibleCard.classList.remove("designed");
+    });
+
+
+    nextVerseBtn.addEventListener("click", () => {
+      currentVerseIndex = (currentVerseIndex + 1) % bibleVerses.length;
+      displayVerseAt(currentVerseIndex);
+    });
+
+
+    displayVerseAt(0);
+  </script>
+</body>
+</html>
